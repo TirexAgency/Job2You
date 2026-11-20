@@ -12,7 +12,7 @@
                 </button>
             </header>
 
-            <section class="bg-white border rounded-3 shadow-sm overflow-hidden">
+            <section class="app-card overflow-hidden">
                 <div class="table-responsive">
                     <table class="table table-hover align-middle mb-0">
                         <thead class="table-light">

@@ -13,7 +13,7 @@
             </header>
 
             <!-- Filters -->
-            <section class="bg-white border rounded-3 shadow-sm p-4 mb-4">
+            <section class="app-filter-bar mb-4">
                 <form method="GET" action="{{ route('admin.users.index') }}" class="row g-3">
                     <div class="col-md-4">
                         <label for="search" class="form-label">Rechercher</label>
@@ -44,7 +44,7 @@
             </section>
 
             <!-- Users Table -->
-            <section class="bg-white border rounded-3 shadow-sm overflow-hidden">
+            <section class="app-card overflow-hidden">
                 <div class="table-responsive">
                     <table class="table table-hover mb-0">
                         <thead class="table-light">

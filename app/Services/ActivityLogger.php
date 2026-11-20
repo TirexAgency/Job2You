@@ -32,7 +32,7 @@ class ActivityLogger
     {
         $logger = $this->getLogger();
         if ($logger) {
-            $logger->info('🔄 Collecte démarrée', [
+            $logger->info('Collecte démarrée', [
                 'action' => 'scraping_started',
                 'source' => $sourceName,
                 'type_collecteur' => $this->collectorLabel($collectorType),
@@ -51,11 +51,11 @@ class ActivityLogger
         int $skipped,
         int $errors
     ): void {
-        $message = "✅ Collecte terminée : {$created} nouvelle(s), {$updated} mise(s) à jour, {$skipped} doublon(s), {$errors} erreur(s)";
+        $message = "Collecte terminée : {$created} nouvelle(s), {$updated} mise(s) à jour, {$skipped} doublon(s), {$errors} erreur(s)";
         if ($errors > 0) {
-            $message = "⚠️ Collecte terminée avec erreurs : {$created} nouvelle(s), {$updated} mise(s) à jour, {$skipped} doublon(s), {$errors} erreur(s)";
+            $message = "Collecte terminée avec erreurs : {$created} nouvelle(s), {$updated} mise(s) à jour, {$skipped} doublon(s), {$errors} erreur(s)";
         } elseif ($created === 0 && $updated === 0 && $skipped === 0) {
-            $message = 'ℹ️ Collecte terminée : aucune nouvelle offre trouvée';
+            $message = 'Collecte terminée : aucune nouvelle offre trouvée';
         }
 
         $logger = $this->getLogger();
@@ -79,7 +79,7 @@ class ActivityLogger
     {
         $logger = $this->getLogger();
         if ($logger) {
-            $logger->info('📭 Aucune offre trouvée pour cette source', [
+            $logger->info('Aucune offre trouvée pour cette source', [
                 'action' => 'scraping_empty',
                 'source' => $sourceName,
                 'horodatage' => now()->format('d/m/Y H:i:s'),
@@ -94,7 +94,7 @@ class ActivityLogger
     {
         $logger = $this->getLogger();
         if ($logger) {
-            $logger->error("❌ Échec de la collecte : {$reason}", [
+            $logger->error("Échec de la collecte : {$reason}", [
                 'action' => 'scraping_failed',
                 'source' => $sourceName,
                 'raison' => $reason,
@@ -110,7 +110,7 @@ class ActivityLogger
     {
         $logger = $this->getLogger();
         if ($logger) {
-            $logger->warning("⚠️ Collecteur non configuré : '{$collectorKey}' pour la source « {$sourceName} »", [
+            $logger->warning("Collecteur non configuré : '{$collectorKey}' pour la source « {$sourceName} »", [
                 'action' => 'collector_missing',
                 'source' => $sourceName,
                 'cle_collecteur' => $collectorKey,
@@ -126,7 +126,7 @@ class ActivityLogger
     {
         $logger = $this->getLogger();
         if ($logger) {
-            $logger->info("🗑️ Nettoyage : {$count} offre(s) marquée(s) comme expirée(s)", [
+            $logger->info("Nettoyage : {$count} offre(s) marquée(s) comme expirée(s)", [
                 'action' => 'cleanup_expired',
                 'nombre' => $count,
                 'horodatage' => now()->format('d/m/Y H:i:s'),
@@ -141,7 +141,7 @@ class ActivityLogger
     {
         $logger = $this->getLogger();
         if ($logger) {
-            $logger->info("🗑️ Suppression : {$count} offre(s) expirée(s) supprimée(s) de la base", [
+            $logger->info("Suppression : {$count} offre(s) expirée(s) supprimée(s) de la base", [
                 'action' => 'cleanup_deleted',
                 'nombre' => $count,
                 'horodatage' => now()->format('d/m/Y H:i:s'),
@@ -156,7 +156,7 @@ class ActivityLogger
     {
         $logger = $this->getLogger();
         if ($logger) {
-            $logger->info("📦 Archivage : {$count} offre(s) de plus de {$months} mois archivée(s)", [
+            $logger->info("Archivage : {$count} offre(s) de plus de {$months} mois archivée(s)", [
                 'action' => 'cleanup_archived',
                 'nombre' => $count,
                 'mois' => $months,
@@ -172,7 +172,7 @@ class ActivityLogger
     {
         $logger = $this->getLogger();
         if ($logger) {
-            $logger->info("🔍 Déduplication : {$count} doublon(s) supprimé(s)", [
+            $logger->info("Déduplication : {$count} doublon(s) supprimé(s)", [
                 'action' => 'cleanup_deduplicated',
                 'nombre' => $count,
                 'horodatage' => now()->format('d/m/Y H:i:s'),
@@ -199,7 +199,7 @@ class ActivityLogger
     {
         $logger = $this->getLogger();
         if ($logger) {
-            $logger->info("👤 Action admin : {$action}".($details ? " — {$details}" : ''), [
+            $logger->info("Action admin : {$action}".($details ? " — {$details}" : ''), [
                 'action' => 'admin_action',
                 'details' => $details,
                 'horodatage' => now()->format('d/m/Y H:i:s'),
@@ -214,7 +214,7 @@ class ActivityLogger
     {
         $logger = $this->getLogger();
         if ($logger) {
-            $logger->info('💳 Abonnement activé', [
+            $logger->info('Abonnement activé', [
                 'action' => 'subscription_activated',
                 'utilisateur' => $subscription->user?->email,
                 'plan' => $subscription->plan?->name,
@@ -232,7 +232,7 @@ class ActivityLogger
     {
         $logger = $this->getLogger();
         if ($logger) {
-            $logger->info('⌛ Abonnement expiré', [
+            $logger->info('Abonnement expiré', [
                 'action' => 'subscription_expired',
                 'utilisateur' => $subscription->user?->email,
                 'plan' => $subscription->plan?->name,
