@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Jobs\ExpireSubscriptionsJob;
 use App\Services\Subscriptions\SubscriptionService;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
@@ -12,11 +13,11 @@ use Illuminate\Console\Command;
 class ExpireSubscriptionsCommand extends Command
 {
     /**
-     * Execute the console command.
+     * Exécute l'expiration des abonnements.
      */
-    public function handle(SubscriptionService $subscriptionService): int
+    public function handle(ExpireSubscriptionsJob $job, SubscriptionService $subscriptionService): int
     {
-        $count = $subscriptionService->expireDueSubscriptions();
+        $count = $job->handle($subscriptionService);
 
         $this->info("Abonnements expirés : {$count}.");
 

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Services\Scheduler\SchedulerMonitor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 use Illuminate\View\View;
@@ -53,7 +54,7 @@ class ActivityLogController extends Controller
     /**
      * Affiche les logs bruts (admin/logs).
      */
-    public function rawLogs(Request $request): View
+    public function rawLogs(Request $request, SchedulerMonitor $schedulerMonitor): View
     {
         [$level, $search, $lines] = $this->filters($request);
         $source = $request->string('source')->toString() === 'laravel' ? 'laravel' : 'activity';
@@ -69,6 +70,7 @@ class ActivityLogController extends Controller
             'source' => $source,
             'levelCounts' => $this->levelCounts($allLines),
             'logFile' => $this->logFilePath($source),
+            'schedulerTasks' => $schedulerMonitor->status(),
         ]);
     }
 
@@ -206,7 +208,13 @@ class ActivityLogController extends Controller
         $files = glob(storage_path('logs/'.$pattern)) ?: [];
 
         if ($files !== []) {
-            usort($files, fn (string $a, string $b): int => filemtime($b) <=> filemtime($a));
+            usort($files, function (string $a, string $b): int {
+                $modifiedComparison = filemtime($b) <=> filemtime($a);
+
+                return $modifiedComparison !== 0
+                    ? $modifiedComparison
+                    : strcmp(basename($b), basename($a));
+            });
 
             return $files[0];
         }

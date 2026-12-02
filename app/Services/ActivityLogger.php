@@ -181,6 +181,74 @@ class ActivityLogger
     }
 
     /**
+     * Log l'expiration des offres arrivées à échéance.
+     */
+    public function offersExpired(int $count): void
+    {
+        $logger = $this->getLogger();
+        if ($logger) {
+            $logger->info("Expiration : {$count} offre(s) marquée(s) comme expirée(s)", [
+                'action' => 'offers_expired',
+                'nombre' => $count,
+                'horodatage' => now()->format('d/m/Y H:i:s'),
+            ]);
+        }
+    }
+
+    /**
+     * Log le nettoyage des données techniques obsolètes.
+     *
+     * @param  array<string, int>  $counts
+     */
+    public function obsoleteDataCleaned(array $counts, bool $dryRun = false): void
+    {
+        $logger = $this->getLogger();
+        if ($logger) {
+            $total = array_sum($counts);
+            $prefix = $dryRun ? 'Simulation de nettoyage' : 'Nettoyage';
+
+            $logger->info("{$prefix} des données techniques : {$total} entrée(s)", [
+                'action' => 'obsolete_data_cleaned',
+                'simulation' => $dryRun,
+                'details' => $counts,
+                'horodatage' => now()->format('d/m/Y H:i:s'),
+            ]);
+        }
+    }
+
+    /**
+     * Log l'échec d'une tâche planifiée.
+     */
+    public function schedulerTaskFailed(string $label, string $reason): void
+    {
+        $logger = $this->getLogger();
+        if ($logger) {
+            $logger->error("Tâche planifiée en échec : {$label}", [
+                'action' => 'scheduler_task_failed',
+                'tache' => $label,
+                'raison' => $reason,
+                'horodatage' => now()->format('d/m/Y H:i:s'),
+            ]);
+        }
+    }
+
+    /**
+     * Log une alerte de supervision du planificateur.
+     *
+     * @param  array<string, mixed>  $context
+     */
+    public function schedulerAlert(string $message, array $context = []): void
+    {
+        $logger = $this->getLogger();
+        if ($logger) {
+            $logger->warning($message, array_merge([
+                'action' => 'scheduler_alert',
+                'horodatage' => now()->format('d/m/Y H:i:s'),
+            ], $context));
+        }
+    }
+
+    /**
      * Label lisible pour le type de collecteur.
      */
     private function collectorLabel(string $key): string

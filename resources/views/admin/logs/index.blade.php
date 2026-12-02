@@ -16,6 +16,51 @@
             </div>
         </header>
 
+        <section class="app-card mb-4">
+            <div class="app-card-header">
+                <div>
+                    <h2 class="app-section-title">Tâches planifiées</h2>
+                    <p class="small text-secondary mb-0">Dernière exécution connue de chaque tâche récurrente.</p>
+                </div>
+                <span class="badge bg-light text-secondary">{{ count($schedulerTasks) }} tâches</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Tâche</th>
+                            <th style="width: 150px;">État</th>
+                            <th style="width: 180px;">Dernière réussite</th>
+                            <th style="width: 130px;">Fréquence max</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($schedulerTasks as $task)
+                            @php
+                                $badgeClass = match ($task['state']) {
+                                    'ok' => 'bg-success-subtle text-success-emphasis',
+                                    'late', 'failed' => 'bg-danger-subtle text-danger-emphasis',
+                                    default => 'bg-secondary-subtle text-secondary-emphasis',
+                                };
+                            @endphp
+                            <tr>
+                                <td class="fw-medium">{{ $task['label'] }}</td>
+                                <td>
+                                    <span class="badge {{ $badgeClass }}">{{ $task['state_label'] }}</span>
+                                </td>
+                                <td class="small text-secondary">
+                                    {{ $task['last_success_at']?->format('d/m/Y H:i') ?? '—' }}
+                                </td>
+                                <td class="small text-secondary">
+                                    {{ $task['max_age_minutes'] >= 1440 ? intdiv($task['max_age_minutes'], 1440).' j' : ($task['max_age_minutes'] >= 60 ? intdiv($task['max_age_minutes'], 60).' h' : $task['max_age_minutes'].' min') }}
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
         <section class="row g-3 mb-4">
             @foreach (['info' => 'Info', 'warning' => 'Attention', 'error' => 'Erreur'] as $levelKey => $levelLabel)
                 <div class="col-sm-4">
