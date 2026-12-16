@@ -3,7 +3,7 @@
         <header class="app-page-header">
             <div>
                 <p class="app-eyebrow">Espace candidat</p>
-                <h1 class="h2 fw-bold mb-1">Mon CV — Analyse IA</h1>
+                <h1 class="mb-1">Mon CV — Analyse IA</h1>
                 <p class="text-secondary mb-0">Importez votre CV pour enrichir automatiquement votre profil.</p>
             </div>
             <a href="{{ route('candidate.profile.edit') }}#t-info" class="btn btn-outline-primary align-self-start align-self-md-center">
@@ -63,7 +63,7 @@
                         </div>
 
                         @if ($parse->extracted_json)
-                            <pre class="bg-light border rounded-3 p-3 small mb-2" style="max-height: 16rem; overflow: auto;">{{ json_encode($parse->extracted_json, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</pre>
+                            <pre class="bg-light border rounded-4 p-3 small mb-2" style="max-height: 16rem; overflow: auto;">{{ json_encode($parse->extracted_json, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) }}</pre>
                         @endif
 
                         @if ($parse->status !== 'done' && $cvParsingEnabled)

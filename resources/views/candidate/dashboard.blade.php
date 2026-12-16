@@ -23,7 +23,7 @@
                 </a>
             </div>
         @else
-            <section class="row g-3 mb-4">
+            <section class="row g-3 mb-4" aria-label="Indicateurs de votre espace">
                 <div class="col-sm-6 col-xl-3">
                     <div class="card stat-card h-100">
                         <div class="card-body">
@@ -64,6 +64,9 @@
                         <div class="card-body">
                             <p class="text-secondary small mb-1">Complétion du profil</p>
                             <p class="h3 mb-1">{{ $profile->completionPercentage() ?? 0 }}%</p>
+                            <div class="progress mb-2" role="progressbar" aria-label="Complétion du profil" aria-valuenow="{{ $profile->completionPercentage() ?? 0 }}" aria-valuemin="0" aria-valuemax="100">
+                                <div class="progress-bar" style="width: {{ $profile->completionPercentage() ?? 0 }}%;"></div>
+                            </div>
                             <p class="small text-secondary mb-0">
                                 {{ $stats['subscription'] ? 'Abonnement actif' : 'Formule gratuite' }}
                             </p>
@@ -72,26 +75,26 @@
                 </div>
             </section>
 
-            <ul class="nav nav-pills mb-4" id="dashboardTabs" role="tablist">
+            <ul class="nav nav-pills mb-4" id="dashboardTabs" role="tablist" aria-label="Vue des offres">
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link active" id="recommendations-tab" data-bs-toggle="pill" data-bs-target="#recommendations" type="button" role="tab">
-                        Recommandations
+                    <button class="nav-link active" id="recommendations-tab" data-bs-toggle="pill" data-bs-target="#recommendations" type="button" role="tab" aria-controls="recommendations" aria-selected="true">
+                        <i class="bi bi-bullseye me-1" aria-hidden="true"></i>Recommandations
                     </button>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="all-offers-tab" data-bs-toggle="pill" data-bs-target="#all-offers" type="button" role="tab">
-                        Toutes les offres
+                    <button class="nav-link" id="all-offers-tab" data-bs-toggle="pill" data-bs-target="#all-offers" type="button" role="tab" aria-controls="all-offers" aria-selected="false">
+                        <i class="bi bi-briefcase me-1" aria-hidden="true"></i>Toutes les offres
                     </button>
                 </li>
                 <li class="nav-item" role="presentation">
-                    <button class="nav-link" id="similar-tab" data-bs-toggle="pill" data-bs-target="#similar" type="button" role="tab">
-                        Offres similaires
+                    <button class="nav-link" id="similar-tab" data-bs-toggle="pill" data-bs-target="#similar" type="button" role="tab" aria-controls="similar" aria-selected="false">
+                        <i class="bi bi-search-heart me-1" aria-hidden="true"></i>Offres similaires
                     </button>
                 </li>
             </ul>
 
             <div class="tab-content" id="dashboardTabsContent">
-                <div class="tab-pane fade show active" id="recommendations" role="tabpanel">
+                <div class="tab-pane fade show active" id="recommendations" role="tabpanel" aria-labelledby="recommendations-tab" tabindex="0">
                     @if($recommendations->count() > 0)
                         @if($recommendationsAreFallback)
                             <div class="alert alert-info d-flex align-items-start gap-2 mb-3" role="status">
@@ -121,7 +124,7 @@
                     @endif
                 </div>
 
-                <div class="tab-pane fade" id="all-offers" role="tabpanel">
+                <div class="tab-pane fade" id="all-offers" role="tabpanel" aria-labelledby="all-offers-tab" tabindex="0">
                     @if($allOffers->count() > 0)
                         <div class="row g-3">
                             @foreach($allOffers as $offer)
@@ -142,7 +145,7 @@
                     @endif
                 </div>
 
-                <div class="tab-pane fade" id="similar" role="tabpanel">
+                <div class="tab-pane fade" id="similar" role="tabpanel" aria-labelledby="similar-tab" tabindex="0">
                     @if($similarOffers->count() > 0)
                         <div class="row g-3">
                             @foreach($similarOffers as $offer)

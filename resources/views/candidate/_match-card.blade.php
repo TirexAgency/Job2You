@@ -32,12 +32,15 @@
 
         <div class="d-flex justify-content-between align-items-center pt-2 border-top mt-auto">
             @if($scorePercent !== null)
-                <span class="badge text-bg-success">{{ $scorePercent }} % compatible</span>
+                <span class="match-score">
+                    <i class="bi bi-bullseye" aria-hidden="true"></i>
+                    {{ $scorePercent }} % compatible
+                </span>
             @else
                 <span class="text-secondary small">{{ $footnote ?? ($offer->contract_type ?: 'Offre d\'emploi') }}</span>
             @endif
             <a href="{{ route('offers.show', $offer) }}" class="public-offer-link">
-                Voir l'offre
+                Voir l'offre<span class="visually-hidden"> : {{ $offer->title ?? 'Offre sans titre' }}</span>
                 <i class="bi bi-arrow-right" aria-hidden="true"></i>
             </a>
         </div>

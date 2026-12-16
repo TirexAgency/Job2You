@@ -206,7 +206,7 @@ class AuthSecurityTest extends TestCase
             ->assertSee('Tableau de bord')
             ->assertSee('Utilisateurs')
             ->assertSee('Offres')
-            ->assertSee('Paramètres')
+            ->assertSee('Réglages')
             ->assertSee('bi-speedometer2', false)
             ->assertSee('bi-box-arrow-right', false)
             ->assertSee('Déconnexion');

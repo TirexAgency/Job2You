@@ -4,7 +4,7 @@
             <header class="app-page-header">
                 <div>
                     <p class="app-eyebrow">Administration</p>
-                    <h1 class="h2 fw-bold mb-1">Journal d'activité</h1>
+                    <h1 class="mb-1">Journal d'activité</h1>
                     <p class="text-secondary mb-0">Suivi des actions de collecte, nettoyage et administration.</p>
                 </div>
             </header>

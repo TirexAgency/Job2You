@@ -11,22 +11,34 @@
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-            <div>
-                <a href="/">
-                    <x-application-logo />
-                </a>
-            </div>
+        <a href="#main-content" class="skip-link">Aller au contenu</a>
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
-                {{ $slot }}
-            </div>
+        <div class="auth-page">
+            <main class="auth-shell" id="main-content" style="display: block; max-width: 28rem;">
+                <div class="auth-form-side">
+                    <div class="auth-form-inner">
+                        <a href="{{ url('/') }}" class="auth-back-home">
+                            <i class="bi bi-arrow-left" aria-hidden="true"></i>Retour à l'accueil
+                        </a>
+
+                        <a href="/" class="d-inline-block mb-4" aria-label="Job2You, accueil">
+                            <x-application-logo class="job2you-logo" />
+                        </a>
+
+                        <div class="app-card">
+                            <div class="app-card-body">
+                                {{ $slot }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
         </div>
     </body>
 </html>

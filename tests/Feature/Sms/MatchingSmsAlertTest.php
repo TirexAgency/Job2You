@@ -32,6 +32,72 @@ class MatchingSmsAlertTest extends TestCase
         });
     }
 
+    public function test_completing_a_profile_dispatches_alerts_for_existing_matching_offers(): void
+    {
+        Queue::fake();
+
+        [$user, $profile] = $this->candidate(alertsEnabled: true);
+        $offer = $this->matchingOffer();
+
+        app(MatchingService::class)->computeForProfile($profile);
+
+        Queue::assertPushed(SendSmsJob::class, function (SendSmsJob $job) use ($user, $offer): bool {
+            return $job->userId === $user->id
+                && $job->offerId === $offer->id
+                && $job->recipient === $user->phone
+                && $job->idempotencyKey === "offer-alert:{$user->id}:{$offer->id}";
+        });
+    }
+
+    public function test_admin_profile_is_not_matched_and_does_not_receive_alerts(): void
+    {
+        Queue::fake();
+
+        $admin = User::factory()->admin()->create([
+            'phone' => '+261340000001',
+        ]);
+
+        $profile = CandidateProfile::factory()->create([
+            'user_id' => $admin->id,
+            'alerts_enabled' => true,
+            'desired_jobs' => 'Développeur Laravel',
+            'city' => 'Antananarivo',
+            'region' => 'Analamanga',
+            'mobility' => 'remote',
+            'experience_level' => 'mid',
+            'contract_type' => 'CDI',
+        ]);
+
+        $offer = $this->matchingOffer();
+
+        app(MatchingService::class)->computeForOffer($offer);
+
+        $this->assertSame(0, app(MatchingService::class)->computeForProfile($profile));
+
+        Queue::assertNotPushed(SendSmsJob::class);
+        $this->assertDatabaseMissing('matches', [
+            'user_id' => $admin->id,
+            'offer_id' => $offer->id,
+        ]);
+    }
+
+    public function test_local_phone_numbers_are_normalized_to_international_format(): void
+    {
+        Queue::fake();
+
+        [$user, $profile] = $this->candidate(alertsEnabled: true, phone: '0383837215');
+        $offer = $this->matchingOffer();
+
+        app(MatchingService::class)->computeForProfile($profile);
+
+        Queue::assertPushed(SendSmsJob::class, function (SendSmsJob $job) use ($user, $offer): bool {
+            return $job->userId === $user->id
+                && $job->offerId === $offer->id
+                && $job->recipient === '+261383837215'
+                && $job->idempotencyKey === "offer-alert:{$user->id}:{$offer->id}";
+        });
+    }
+
     public function test_no_alert_is_dispatched_when_alerts_are_disabled(): void
     {
         Queue::fake();
@@ -71,10 +137,10 @@ class MatchingSmsAlertTest extends TestCase
     /**
      * @return array{0: User, 1: CandidateProfile}
      */
-    private function candidate(bool $alertsEnabled, array $attributes = []): array
+    private function candidate(bool $alertsEnabled, array $attributes = [], string $phone = '+261340000000'): array
     {
         $user = User::factory()->create([
-            'phone' => '+261340000000',
+            'phone' => $phone,
         ]);
 
         $profile = CandidateProfile::factory()->create(array_merge([

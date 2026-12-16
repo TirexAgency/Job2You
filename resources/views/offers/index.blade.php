@@ -2,7 +2,7 @@
 
     @include('partials.public-navbar')
 
-    <main class="flex-grow-1">
+    <main class="flex-grow-1" id="main-content" tabindex="-1">
         <section class="public-hero">
             <div class="container">
                 <span class="public-eyebrow">Le marché tech, en un seul endroit</span>
@@ -10,7 +10,7 @@
                 <p class="public-hero-lead">Filtrez par métier, ville ou contrat et trouvez l'opportunité qui fera avancer votre carrière.</p>
 
                 <div class="public-search-card">
-                    <form id="search-form" action="{{ route('offers.index') }}" method="GET">
+                    <form id="search-form" action="{{ route('offers.index') }}" method="GET" role="search" aria-label="Rechercher une offre">
                         <div class="row g-2 align-items-center">
                             <div class="col-md-4">
                                 <div class="public-search-field">
@@ -74,7 +74,7 @@
                         </div>
 
                         <div class="mt-2">
-                            <button type="button" class="btn btn-sm btn-link" id="toggle-advanced-filters">
+                            <button type="button" class="btn btn-sm btn-link" id="toggle-advanced-filters" aria-expanded="false" aria-controls="advanced-filters">
                                 <i class="bi bi-sliders" aria-hidden="true"></i>Filtres avancés
                             </button>
                         </div>
@@ -87,15 +87,22 @@
             <div class="container">
                 <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
                     <div>
-                        <p class="public-eyebrow mb-1" id="total-offers-badge">
+                        <p class="public-eyebrow mb-1" id="total-offers-badge" aria-live="polite" aria-atomic="true">
                             {{ $offers->total() }} offre{{ $offers->total() > 1 ? 's' : '' }} disponible{{ $offers->total() > 1 ? 's' : '' }}
                         </p>
                         <h2 class="h3 mb-0">Toutes les offres</h2>
                     </div>
-                    <span class="text-secondary small">Mise à jour en continu</span>
+                    <div class="d-flex align-items-center gap-3">
+                        <span class="text-secondary small d-none d-sm-inline">Mise à jour en continu</span>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" id="clear-filters-top">
+                            <i class="bi bi-x-lg me-1" aria-hidden="true"></i>Tout effacer
+                        </button>
+                    </div>
                 </div>
 
-                <div id="offers-container" class="offers-container">
+                <p class="visually-hidden" id="offers-status" role="status" aria-live="polite"></p>
+
+                <div id="offers-container" class="offers-container" aria-busy="false">
                     @if($offers->count() > 0)
                         <div class="row g-3" id="offers-grid">
                             @foreach($offers as $offer)

@@ -4,7 +4,7 @@
             <header class="app-page-header">
                 <div>
                     <p class="app-eyebrow">Administration</p>
-                    <h1 class="h2 fw-bold mb-1">Sources de collecte</h1>
+                    <h1 class="mb-1">Sources de collecte</h1>
                     <p class="text-secondary mb-0">Gérez les sources de collecte d'offres d'emploi.</p>
                 </div>
                 <button type="button" class="btn btn-primary px-4 py-2" data-bs-toggle="modal" data-bs-target="#createSourceModal" data-auto-open="{{ $errors->any() && !old('_source_id') ? 'true' : 'false' }}">

@@ -3,7 +3,7 @@
         <header class="app-page-header">
             <div>
                 <p class="app-eyebrow">Administration</p>
-                <h1 class="h2 fw-bold mb-0">Logs & supervision</h1>
+                <h1 class="mb-0">Logs & supervision</h1>
                 <p class="text-secondary mb-0">Consultez le journal brut et les événements métier.</p>
             </div>
             <div class="btn-group" role="group">

@@ -3,7 +3,7 @@
         <header class="app-page-header">
             <div>
                 <p class="app-eyebrow">Espace candidat</p>
-                <h1 class="h2 fw-bold mb-1">Mes alertes SMS</h1>
+                <h1 class="mb-1">Mes alertes SMS</h1>
                 <p class="text-secondary mb-0">Soyez prévenu dès qu’une offre fortement compatible est publiée.</p>
             </div>
             <div class="d-flex flex-column flex-md-row align-items-md-center gap-2 align-self-start align-self-md-center">

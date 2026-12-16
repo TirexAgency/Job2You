@@ -42,7 +42,7 @@
                 {{ $offer->contract_type ?: 'Offre d\'emploi' }}
             </small>
             <a href="{{ route('offers.show', $offer) }}" class="public-offer-link">
-                Voir l'offre
+                Voir l'offre<span class="visually-hidden"> : {{ $offer->title }}</span>
                 <i class="bi bi-arrow-right" aria-hidden="true"></i>
             </a>
         </div>

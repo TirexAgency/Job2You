@@ -4,7 +4,7 @@
             <header class="app-page-header">
                 <div>
                     <p class="app-eyebrow">Administration</p>
-                    <h1 class="h2 fw-bold mb-1">Plans d’abonnement</h1>
+                    <h1 class="mb-1">Plans d’abonnement</h1>
                     <p class="text-secondary mb-0">Définissez les formules, leurs prix et les quotas associés.</p>
                 </div>
                 <button type="button" class="btn btn-primary px-4 py-2" data-bs-toggle="modal" data-bs-target="#createPlanModal" data-auto-open="{{ $errors->any() && ! old('_plan_id') ? 'true' : 'false' }}">

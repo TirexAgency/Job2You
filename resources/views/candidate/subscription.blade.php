@@ -8,7 +8,7 @@
         <header class="app-page-header">
             <div>
                 <p class="app-eyebrow">Espace candidat</p>
-                <h1 class="h2 fw-bold mb-1">Mon abonnement</h1>
+                <h1 class="mb-1">Mon abonnement</h1>
                 <p class="text-secondary mb-0">Gérez votre formule, suivez votre consommation et vos droits d’accès.</p>
             </div>
             <a href="{{ route('pricing') }}" class="btn btn-outline-primary align-self-start align-self-md-center">

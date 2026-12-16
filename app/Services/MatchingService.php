@@ -78,35 +78,14 @@ class MatchingService
      */
     public function computeForProfile(CandidateProfile $profile): int
     {
+        // Seuls les candidats sont éligibles au matching et aux alertes SMS.
+        if ($profile->user?->role !== 'candidate') {
+            return 0;
+        }
+
         $count = 0;
 
         Offer::where('status', 'active')->each(function (Offer $offer) use ($profile, &$count) {
-            $result = $this->scoreFor($profile, $offer);
-
-            JobMatch::updateOrCreate(
-                ['user_id' => $profile->user_id, 'offer_id' => $offer->id],
-                [
-                    'score' => $result['score'],
-                    'details_json' => $result['details'],
-                ]
-            );
-            $count++;
-        });
-
-        return $count;
-    }
-
-    /**
-     * Calcule les matchings pour une nouvelle offre contre tous les profils candidats.
-     * Utilisé quand une nouvelle offre est scrapée.
-     *
-     * @return int Nombre de matchings créés/mis à jour
-     */
-    public function computeForOffer(Offer $offer): int
-    {
-        $count = 0;
-
-        CandidateProfile::with('skills', 'experiences', 'user')->each(function (CandidateProfile $profile) use ($offer, &$count) {
             $result = $this->scoreFor($profile, $offer);
 
             JobMatch::updateOrCreate(
@@ -123,6 +102,40 @@ class MatchingService
 
             $count++;
         });
+
+        return $count;
+    }
+
+    /**
+     * Calcule les matchings pour une nouvelle offre contre tous les profils candidats.
+     * Utilisé quand une nouvelle offre est scrapée.
+     *
+     * @return int Nombre de matchings créés/mis à jour
+     */
+    public function computeForOffer(Offer $offer): int
+    {
+        $count = 0;
+
+        CandidateProfile::query()
+            ->whereHas('user', fn ($query) => $query->where('role', 'candidate'))
+            ->with('skills', 'experiences', 'user')
+            ->each(function (CandidateProfile $profile) use ($offer, &$count) {
+                $result = $this->scoreFor($profile, $offer);
+
+                JobMatch::updateOrCreate(
+                    ['user_id' => $profile->user_id, 'offer_id' => $offer->id],
+                    [
+                        'score' => $result['score'],
+                        'details_json' => $result['details'],
+                    ]
+                );
+
+                if ($result['meets_threshold']) {
+                    $this->smsAlertService->dispatchOfferAlert($profile, $offer, $result['score']);
+                }
+
+                $count++;
+            });
 
         return $count;
     }

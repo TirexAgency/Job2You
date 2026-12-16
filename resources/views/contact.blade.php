@@ -2,7 +2,7 @@
 
     @include('partials.public-navbar')
 
-    <main class="flex-grow-1">
+    <main class="flex-grow-1" id="main-content" tabindex="-1">
         <section class="public-hero">
             <div class="container">
                 <span class="public-eyebrow">Contact</span>

@@ -9,11 +9,11 @@
         'verification-link-sent' => 'Un nouveau lien de vérification a été envoyé à votre adresse e-mail.',
     ];
 
-    $flashMessages = [];
+    $toasts = [];
 
     foreach (['success' => 'success', 'error' => 'danger', 'warning' => 'warning', 'info' => 'info'] as $key => $variant) {
         if (session()->has($key)) {
-            $flashMessages[] = [
+            $toasts[] = [
                 'variant' => $variant,
                 'message' => session($key),
                 'dismissible' => true,
@@ -24,46 +24,67 @@
     if (session()->has('status')) {
         $status = session('status');
 
-        $flashMessages[] = [
+        $toasts[] = [
             'variant' => 'success',
             'message' => $statusMessages[$status] ?? $status,
             'dismissible' => true,
         ];
     }
+
+    if ($errors->any()) {
+        $toasts[] = [
+            'variant' => 'danger',
+            'message' => $errors->all(),
+            'dismissible' => true,
+            'persistent' => true,
+        ];
+    }
+
+    $toastIcons = [
+        'success' => 'bi-check-circle-fill',
+        'danger' => 'bi-exclamation-octagon-fill',
+        'warning' => 'bi-exclamation-triangle-fill',
+        'info' => 'bi-info-circle-fill',
+    ];
 @endphp
 
-@if (! empty($flashMessages))
-    <div class="flash-alerts">
-        @foreach ($flashMessages as $flash)
+@if (! empty($toasts))
+    <div class="toast-container position-fixed top-0 end-0 p-3" id="appToasts" aria-live="polite" aria-atomic="true">
+        @foreach ($toasts as $toast)
             @php
-                $icon = match ($flash['variant']) {
-                    'danger' => 'bi-exclamation-octagon-fill',
-                    'warning' => 'bi-exclamation-triangle-fill',
-                    'info' => 'bi-info-circle-fill',
-                    default => 'bi-check-circle-fill',
-                };
+                $isPersistent = $toast['persistent'] ?? false;
+                $messages = is_array($toast['message']) ? $toast['message'] : [$toast['message']];
             @endphp
 
-            <div class="alert alert-{{ $flash['variant'] }} alert-dismissible fade show d-flex align-items-start gap-2" role="alert" @if ($flash['variant'] !== 'danger') data-auto-dismiss @endif>
-                <i class="bi {{ $icon }} alert-icon mt-1" aria-hidden="true"></i>
-                <div class="flex-grow-1">{{ $flash['message'] }}</div>
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+            <div
+                class="toast app-toast app-toast--{{ $toast['variant'] }}"
+                role="{{ $toast['variant'] === 'danger' ? 'alert' : 'status' }}"
+                aria-live="{{ $toast['variant'] === 'danger' ? 'assertive' : 'polite' }}"
+                aria-atomic="true"
+                data-bs-autohide="{{ $isPersistent ? 'false' : 'true' }}"
+                data-bs-delay="{{ $isPersistent ? '0' : '6000' }}"
+            >
+                <div class="toast-body">
+                    <span class="app-toast-icon" aria-hidden="true">
+                        <i class="bi {{ $toastIcons[$toast['variant']] ?? 'bi-info-circle-fill' }}"></i>
+                    </span>
+
+                    <div class="app-toast-content">
+                        @if (count($messages) > 1)
+                            <p class="app-toast-title mb-1">Merci de corriger les erreurs suivantes</p>
+                            <ul class="app-toast-list mb-0">
+                                @foreach ($messages as $message)
+                                    <li>{{ $message }}</li>
+                                @endforeach
+                            </ul>
+                        @else
+                            <p class="app-toast-title mb-0">{{ $messages[0] }}</p>
+                        @endif
+                    </div>
+
+                    <button type="button" class="btn-close app-toast-close" data-bs-dismiss="toast" aria-label="Fermer la notification"></button>
+                </div>
             </div>
         @endforeach
-    </div>
-@endif
-
-@if ($errors->any())
-    <div class="alert alert-danger alert-dismissible fade show d-flex align-items-start gap-2" role="alert">
-        <i class="bi bi-exclamation-octagon-fill alert-icon mt-1" aria-hidden="true"></i>
-        <div class="flex-grow-1">
-            <p class="fw-semibold mb-1">Merci de corriger les erreurs suivantes :</p>
-            <ul class="mb-0 ps-3">
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
     </div>
 @endif

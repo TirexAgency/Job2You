@@ -49,10 +49,12 @@ function setLoading(loading) {
 
     if (container) {
         container.classList.toggle('offers-loading', loading);
+        container.setAttribute('aria-busy', loading ? 'true' : 'false');
     }
 
     if (submitBtn) {
         submitBtn.disabled = loading;
+        submitBtn.setAttribute('aria-busy', loading ? 'true' : 'false');
         const spinner = submitBtn.querySelector('.spinner-border');
         if (loading) {
             if (!spinner) {
@@ -99,7 +101,13 @@ function renderOffers(offers, append = false) {
 
     // Mettre à jour le badge du total
     if (totalBadge && window.lastPagination) {
-        totalBadge.innerHTML = `<span class="dot"></span> ${window.lastPagination.total} offres disponibles`;
+        const total = window.lastPagination.total;
+        totalBadge.textContent = `${total} offre${total > 1 ? 's' : ''} disponible${total > 1 ? 's' : ''}`;
+    }
+
+    const status = document.getElementById('offers-status');
+    if (status && !append && window.lastPagination) {
+        status.textContent = `${window.lastPagination.total} offre${window.lastPagination.total > 1 ? 's' : ''} trouvée${window.lastPagination.total > 1 ? 's' : ''}.`;
     }
 }
 
@@ -108,34 +116,53 @@ function renderOffers(offers, append = false) {
  */
 function createOfferCard(offer) {
     const col = document.createElement('div');
-    col.className = 'col-md-6 col-lg-4';
+    col.className = 'col-md-6 col-xl-4';
 
-    const skillsHtml = offer.offer_skills && offer.offer_skills.length > 0
-        ? offer.offer_skills.slice(0, 3).map(os => `<span class="skill-badge">${os.skill?.name || ''}</span>`).join('') +
-          (offer.offer_skills.length > 3 ? `<span class="skill-badge">+${offer.offer_skills.length - 3}</span>` : '')
+    const skills = offer.offer_skills || [];
+    const skillsHtml = skills.length > 0
+        ? skills.slice(0, 3).map(os => `<span class="public-skill">${escapeHtml(os.skill?.name || '')}</span>`).join('') +
+          (skills.length > 3 ? `<span class="public-skill">+${skills.length - 3}</span>` : '')
         : '';
 
+    const company = (offer.company || 'Job2You').trim();
+    const initial = escapeHtml(company.charAt(0).toUpperCase());
+    const contract = offer.contract_type
+        ? `<span class="public-offer-type">${escapeHtml(offer.contract_type)}</span>`
+        : '';
+    const title = escapeHtml(offer.title || 'Offre sans titre');
+    const url = `/offers/${encodeURIComponent(offer.id)}`;
+
     col.innerHTML = `
-        <div class="offer-card">
-            <div class="d-flex align-items-center gap-2 mb-2">
-                <img src="/images/placeholder-company.svg" alt="${escapeHtml(offer.company)}" class="offer-logo">
-                <div>
-                    <h3 class="h6 fw-semibold mb-0">${escapeHtml(offer.title)}</h3>
-                    <p class="small text-secondary mb-0">${escapeHtml(offer.company)} — ${escapeHtml(offer.location)}</p>
+        <article class="public-offer-card h-100">
+            <div class="d-flex align-items-start gap-3">
+                <span class="company-avatar" aria-hidden="true">${initial}</span>
+
+                <div class="min-width-0 flex-grow-1">
+                    <h3 class="public-offer-title">${title}</h3>
+                    <p class="public-offer-company">${escapeHtml(offer.company || 'Entreprise non précisée')}</p>
                 </div>
+
+                ${contract}
             </div>
-            <div class="mb-2">
-                <span class="offer-badge">${escapeHtml(offer.contract_type)}</span>
+
+            <div class="public-offer-meta">
+                <span><i class="bi bi-geo-alt" aria-hidden="true"></i>${escapeHtml(offer.location || 'Localisation non précisée')}</span>
+                <span><i class="bi bi-clock" aria-hidden="true"></i>${formatDate(offer.published_at)}</span>
             </div>
-            ${skillsHtml ? `<div class="d-flex flex-wrap gap-1 mb-2">${skillsHtml}</div>` : ''}
-            <div class="d-flex justify-content-between align-items-center">
-                <span class="text-secondary small">
-                    <i class="bi bi-calendar"></i>
-                    ${formatDate(offer.published_at)}
-                </span>
-                <a href="/offers/${offer.id}" class="offer-link">Voir l'offre</a>
+
+            ${skillsHtml ? `<div class="d-flex flex-wrap gap-2 mb-3">${skillsHtml}</div>` : ''}
+
+            <div class="public-offer-footer">
+                <small>
+                    <i class="bi bi-briefcase me-1" aria-hidden="true"></i>
+                    ${escapeHtml(offer.contract_type || "Offre d'emploi")}
+                </small>
+                <a href="${url}" class="public-offer-link">
+                    Voir l'offre<span class="visually-hidden"> : ${title}</span>
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </a>
             </div>
-        </div>
+        </article>
     `;
 
     return col;
@@ -187,7 +214,7 @@ function renderPagination(pagination) {
  * Charge une page de résultats via AJAX
  */
 async function loadPage(page = 1, append = false) {
-    if (state.isLoading) return;
+    if (state.isLoading || !window.OffersConfig) return;
 
     const params = { ...getSearchParams(), page };
     state.isLoading = true;
@@ -247,7 +274,11 @@ function debouncedSearch() {
 function resetFilters() {
     const form = document.getElementById('search-form');
     if (form) {
-        form.reset();
+        form.querySelectorAll('input, select').forEach(el => {
+            if (el.type !== 'hidden' && el.type !== 'submit') {
+                el.value = '';
+            }
+        });
         state.lastParams = {};
         loadPage(1, false);
     }
@@ -286,6 +317,8 @@ function formatDate(dateString) {
  */
 function initEventListeners() {
     const form = document.getElementById('search-form');
+    if (!form || !window.OffersConfig) return;
+
     const toggleBtn = document.getElementById('toggle-advanced-filters');
     const advancedFilters = document.getElementById('advanced-filters');
     const resetBtn = document.getElementById('reset-filters');
@@ -313,8 +346,9 @@ function initEventListeners() {
         toggleBtn.addEventListener('click', () => {
             const isHidden = advancedFilters.style.display === 'none' || advancedFilters.style.display === '';
             advancedFilters.style.display = isHidden ? 'flex' : 'none';
+            toggleBtn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
             toggleBtn.innerHTML = isHidden
-                ? '<i class="bi bi-sliders"></i><span>Masquer filtres</span>'
+                ? '<i class="bi bi-sliders"></i><span>Masquer les filtres</span>'
                 : '<i class="bi bi-sliders"></i><span>Filtres avancés</span>';
         });
     }
@@ -322,6 +356,11 @@ function initEventListeners() {
     // Réinitialiser filtres
     if (resetBtn) {
         resetBtn.addEventListener('click', resetFilters);
+    }
+
+    const clearTopBtn = document.getElementById('clear-filters-top');
+    if (clearTopBtn) {
+        clearTopBtn.addEventListener('click', resetFilters);
     }
 
     // Gestion du scroll infini (optionnel)

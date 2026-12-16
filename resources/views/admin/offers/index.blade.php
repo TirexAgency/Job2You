@@ -3,7 +3,7 @@
         <header class="app-page-header">
             <div>
                 <p class="app-eyebrow">Administration</p>
-                <h1 class="h2 fw-bold mb-1">Gestion des offres d’emploi</h1>
+                <h1 class="mb-1">Gestion des offres d’emploi</h1>
                 <p class="text-secondary mb-0">Filtrez, modérez et supprimez les offres collectées sur la plateforme.</p>
             </div>
             <span class="badge bg-primary-subtle text-primary-emphasis align-self-start align-self-md-center">{{ $offers->total() }} offre(s)</span>

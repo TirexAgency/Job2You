@@ -3,7 +3,7 @@
         <header class="app-page-header">
             <div>
                 <p class="app-eyebrow">Administration</p>
-                <h1 class="h2 fw-bold mb-1">Historique SMS</h1>
+                <h1 class="mb-1">Historique SMS</h1>
                 <p class="text-secondary mb-0">Consultez les alertes envoyées, leurs statuts et la consommation des quotas.</p>
             </div>
             <span class="badge bg-primary-subtle text-primary-emphasis align-self-start align-self-md-center">{{ $logs->total() }} SMS</span>

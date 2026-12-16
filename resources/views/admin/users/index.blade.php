@@ -4,7 +4,7 @@
             <header class="app-page-header">
                 <div>
                     <p class="app-eyebrow">Administration</p>
-                    <h1 class="h2 fw-bold mb-1">Gestion des utilisateurs</h1>
+                    <h1 class="mb-1">Gestion des utilisateurs</h1>
                     <p class="text-secondary mb-0">Gérez les comptes utilisateurs de la plateforme.</p>
                 </div>
                 <button type="button" class="btn btn-primary px-4 py-2" data-bs-toggle="modal" data-bs-target="#createUserModal" data-auto-open="{{ $errors->any() && !old('_user_id') ? 'true' : 'false' }}">

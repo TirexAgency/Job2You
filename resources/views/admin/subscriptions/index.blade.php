@@ -3,7 +3,7 @@
         <header class="app-page-header">
             <div>
                 <p class="app-eyebrow">Administration</p>
-                <h1 class="h2 fw-bold mb-1">Abonnements</h1>
+                <h1 class="mb-1">Abonnements</h1>
                 <p class="text-secondary mb-0">Suivez les formules, les échéances et la consommation des quotas par candidat.</p>
             </div>
             <span class="badge bg-primary-subtle text-primary-emphasis align-self-start align-self-md-center">{{ $subscriptions->total() }} abonnement(s)</span>

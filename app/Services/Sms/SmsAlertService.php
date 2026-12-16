@@ -23,7 +23,14 @@ class SmsAlertService
 
         $user = $profile->user;
 
-        if (! $user || ! $user->phone) {
+        // Les comptes admin/recruteur ne reçoivent pas les alertes candidats.
+        if (! $user || $user->role !== 'candidate' || ! $user->phone) {
+            return;
+        }
+
+        $recipient = $this->normalizeRecipient($user->phone);
+
+        if ($recipient === null) {
             return;
         }
 
@@ -33,10 +40,30 @@ class SmsAlertService
         SendSmsJob::dispatch(
             $user->id,
             $offer->id,
-            $user->phone,
+            $recipient,
             $message,
             $idempotencyKey,
         );
+    }
+
+    /**
+     * Normalise un numéro malgache au format international attendu par le fournisseur.
+     */
+    private function normalizeRecipient(?string $phone): ?string
+    {
+        $digits = preg_replace('/\D+/', '', (string) $phone);
+
+        if ($digits === null || $digits === '') {
+            return null;
+        }
+
+        if (str_starts_with($digits, '261')) {
+            $digits = substr($digits, 3);
+        } elseif (str_starts_with($digits, '0')) {
+            $digits = substr($digits, 1);
+        }
+
+        return preg_match('/^3[2-8]\d{7}$/', $digits) === 1 ? '+261'.$digits : null;
     }
 
     /**

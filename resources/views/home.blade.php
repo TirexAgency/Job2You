@@ -2,7 +2,7 @@
 
     @include('partials.public-navbar')
 
-    <main class="flex-grow-1">
+    <main class="flex-grow-1" id="main-content" tabindex="-1">
         <section class="public-hero">
             <div class="container">
                 <div class="row align-items-center g-5">
@@ -146,12 +146,56 @@
             </div>
         </section>
 
-        <section class="public-section public-section-alt">
+        <section class="public-section public-section-alt" aria-labelledby="home-steps-title">
+            <div class="container">
+                <div class="public-section-heading">
+                    <span class="public-eyebrow">En trois étapes</span>
+                    <h2 id="home-steps-title">Un profil, un score, une alerte.</h2>
+                    <p>Le parcours est court : vous décrivez votre parcours une fois, la plateforme fait le tri pour vous.</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="public-step-card h-100">
+                            <span class="public-step-number" aria-hidden="true">01</span>
+                            <div class="public-step-icon"><i class="bi bi-person-plus" aria-hidden="true"></i></div>
+                            <h3 class="h5 mb-2">Créez votre profil</h3>
+                            <p class="text-secondary mb-0">Compétences, expérience, ville et type de contrat : quelques champs suffisent pour démarrer.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="public-step-card h-100">
+                            <span class="public-step-number" aria-hidden="true">02</span>
+                            <div class="public-step-icon"><i class="bi bi-cpu" aria-hidden="true"></i></div>
+                            <h3 class="h5 mb-2">Recevez un score clair</h3>
+                            <p class="text-secondary mb-0">Chaque offre est comparée à votre profil. Vous voyez pourquoi elle vous correspond, sans boîte noire.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="public-step-card h-100">
+                            <span class="public-step-number" aria-hidden="true">03</span>
+                            <div class="public-step-icon"><i class="bi bi-chat-dots" aria-hidden="true"></i></div>
+                            <h3 class="h5 mb-2">Soyez alerté par SMS</h3>
+                            <p class="text-secondary mb-0">Une notification part dès qu'une offre dépasse votre seuil de compatibilité. Vous gardez la main sur l'envoi.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a href="{{ route('how-it-works') }}" class="btn btn-outline-primary">
+                        Voir le parcours complet
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="public-section" aria-labelledby="home-recent-title">
             <div class="container">
                 <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
                     <div class="public-section-heading mb-0">
                         <span class="public-eyebrow">Offres récentes</span>
-                        <h2>Les dernières opportunités</h2>
+                        <h2 id="home-recent-title">Les dernières opportunités</h2>
                         <p>Une sélection fraîchement publiée sur la plateforme.</p>
                     </div>
                     <a href="{{ route('offers.index') }}" class="btn btn-outline-primary">

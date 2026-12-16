@@ -5,19 +5,20 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <link rel="icon" type="image/png" href="{{ asset('logo.png') }}">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
 
         <title>{{ config('app.name', 'Job2You') }}</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="antialiased">
+        <a href="#main-content" class="skip-link">Aller au contenu</a>
+
         <div class="app-shell d-lg-flex min-vh-100">
             @include('layouts.navigation')
 
@@ -35,7 +36,7 @@
                     </header>
                 @endisset
 
-                <main class="app-main">
+                <main class="app-main" id="main-content" tabindex="-1">
                     <div class="app-container pb-0">
                         @include('partials.flash-alerts')
                     </div>

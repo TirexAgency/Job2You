@@ -94,7 +94,7 @@ class UserCrudTest extends TestCase
             ]);
 
         $response
-            ->assertSee('alert-danger')
+            ->assertSee('app-toast--danger')
             ->assertSee('data-auto-open="true"', false)
             ->assertSee('Le champ adresse e-mail doit être une adresse e-mail valide.');
     }
@@ -143,7 +143,7 @@ class UserCrudTest extends TestCase
             ]);
 
         $response
-            ->assertSee('alert-danger')
+            ->assertSee('app-toast--danger')
             ->assertSee('data-auto-open="true"', false)
             ->assertSee('Le champ adresse e-mail doit être une adresse e-mail valide.');
     }

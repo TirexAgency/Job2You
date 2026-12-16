@@ -3,9 +3,8 @@
 namespace Tests\Unit;
 
 use App\Models\Offer;
-use App\Models\Source;
 use App\Models\Skill;
-use Illuminate\Database\Eloquent\Factories\Factory;
+use App\Models\Source;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
@@ -120,7 +119,7 @@ class OfferControllerTest extends TestCase
         $response->assertStatus(200);
         $response->assertJsonStructure([
             'offers' => [
-                '*' => ['id', 'title', 'company', 'location', 'contract_type', 'published_at']
+                '*' => ['id', 'title', 'company', 'location', 'contract_type', 'published_at'],
             ],
             'pagination' => [
                 'current_page',
@@ -193,7 +192,7 @@ class OfferControllerTest extends TestCase
     }
 
     #[Test]
-    public function show_renders_description_in_a_modal_with_sections(): void
+    public function show_renders_description_inline_with_sections(): void
     {
         $source = Source::factory()->create(['collector_key' => 'rss']);
         $offer = Offer::factory()->active()->forSource($source)->create([
@@ -203,8 +202,8 @@ class OfferControllerTest extends TestCase
         $response = $this->get(route('offers.show', $offer));
 
         $response->assertOk();
-        $response->assertSee('Voir la description complète');
-        $response->assertSee('offerDescriptionModal', false);
+        $response->assertSee('offer-description', false);
+        $response->assertDontSee('offerDescriptionModal', false);
         $response->assertSee('<h3 class="offer-description-heading">Missions principales</h3>', false);
         $response->assertSee('<li>Mission 1</li>', false);
         $response->assertSee('<li>Mission 2</li>', false);

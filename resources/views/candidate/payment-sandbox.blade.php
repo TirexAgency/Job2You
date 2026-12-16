@@ -3,7 +3,7 @@
         <header class="app-page-header">
             <div>
                 <p class="app-eyebrow">Espace candidat</p>
-                <h1 class="h2 fw-bold mb-1">Paiement — {{ $payment->plan->name }}</h1>
+                <h1 class="mb-1">Paiement — {{ $payment->plan->name }}</h1>
                 <p class="text-secondary mb-0">Simulation de paiement en environnement de test.</p>
             </div>
         </header>

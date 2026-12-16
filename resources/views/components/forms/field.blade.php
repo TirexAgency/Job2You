@@ -24,10 +24,14 @@
 $id = $id ?? $name;
 $fieldClass = 'form-control ' . ($error ? 'is-invalid' : '') . ' ' . $class;
 $wrapperClass = 'mb-3';
+$errorId = $id . '-error';
+$helpId = $id . '-help';
+$describedBy = $error ? $errorId : ($help ? $helpId : null);
+$showTopLabel = $label && ! in_array($type, ['checkbox', 'radio'], true);
 ?>
 
 <div class="{{ $wrapperClass }}">
-    @if($label)
+    @if($showTopLabel)
         <label for="{{ $id }}" class="form-label fw-medium">
             {{ $label }}
             @if($required)
@@ -42,7 +46,9 @@ $wrapperClass = 'mb-3';
             name="{{ $name }}"
             class="{{ $fieldClass }}"
             placeholder="{{ $placeholder }}"
-            @if($required) required @endif
+            @if($describedBy) aria-describedby="{{ $describedBy }}" @endif
+            @if($error) aria-invalid="true" @endif
+            @if($required) required aria-required="true" @endif
             @if($disabled) disabled @endif
             @if($readonly) readonly @endif
             @if($rows) rows="{{ $rows }}" @endif
@@ -52,12 +58,14 @@ $wrapperClass = 'mb-3';
             id="{{ $id }}"
             name="{{ $name }}{{ $multiple ? '[]' : '' }}"
             class="form-select {{ $error ? 'is-invalid' : '' }} {{ $class }}"
-            @if($required) required @endif
+            @if($describedBy) aria-describedby="{{ $describedBy }}" @endif
+            @if($error) aria-invalid="true" @endif
+            @if($required) required aria-required="true" @endif
             @if($disabled) disabled @endif
             @if($multiple) multiple @endif
         >
-            @if(!$required && !$multiple)
-                <option value="" disabled selected>{{ $placeholder ?? 'Sélectionnez...' }}</option>
+            @if(!$multiple)
+                <option value="" disabled @selected(old($name, $value) === null || old($name, $value) === '')>{{ $placeholder ?? 'Sélectionnez...' }}</option>
             @endif
             @foreach($options as $key => $option)
                 <option value="{{ $key }}" {{ (old($name, $value) == $key) ? 'selected' : '' }}>{{ $option }}</option>
@@ -71,6 +79,8 @@ $wrapperClass = 'mb-3';
                 name="{{ $name }}"
                 class="form-check-input {{ $error ? 'is-invalid' : '' }}"
                 value="1"
+                @if($describedBy) aria-describedby="{{ $describedBy }}" @endif
+                @if($error) aria-invalid="true" @endif
                 @if(old($name, $value)) checked @endif
                 @if($disabled) disabled @endif
                 @if($readonly) readonly @endif
@@ -85,6 +95,8 @@ $wrapperClass = 'mb-3';
                 name="{{ $name }}"
                 class="form-check-input {{ $error ? 'is-invalid' : '' }}"
                 value="{{ $value }}"
+                @if($describedBy) aria-describedby="{{ $describedBy }}" @endif
+                @if($error) aria-invalid="true" @endif
                 @if(old($name) == $value) checked @endif
                 @if($disabled) disabled @endif
                 @if($readonly) readonly @endif
@@ -97,7 +109,9 @@ $wrapperClass = 'mb-3';
             id="{{ $id }}"
             name="{{ $name }}"
             class="form-control {{ $error ? 'is-invalid' : '' }} {{ $class }}"
-            @if($required) required @endif
+            @if($describedBy) aria-describedby="{{ $describedBy }}" @endif
+            @if($error) aria-invalid="true" @endif
+            @if($required) required aria-required="true" @endif
             @if($disabled) disabled @endif
             @if($multiple) multiple @endif
         >
@@ -109,7 +123,9 @@ $wrapperClass = 'mb-3';
             class="{{ $fieldClass }}"
             value="{{ old($name, $value) }}"
             placeholder="{{ $placeholder }}"
-            @if($required) required @endif
+            @if($describedBy) aria-describedby="{{ $describedBy }}" @endif
+            @if($error) aria-invalid="true" @endif
+            @if($required) required aria-required="true" @endif
             @if($disabled) disabled @endif
             @if($readonly) readonly @endif
             @if($min !== null) min="{{ $min }}" @endif
@@ -120,10 +136,10 @@ $wrapperClass = 'mb-3';
     @endif
 
     @if($error)
-        <div class="invalid-feedback d-block">{{ $error }}</div>
+        <div id="{{ $errorId }}" class="invalid-feedback d-block">{{ $error }}</div>
     @endif
 
     @if($help && !$error)
-        <div class="form-text text-muted">{{ $help }}</div>
+        <div id="{{ $helpId }}" class="form-text text-muted">{{ $help }}</div>
     @endif
 </div>
